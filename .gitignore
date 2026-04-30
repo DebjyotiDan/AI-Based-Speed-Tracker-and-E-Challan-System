@@ -19,9 +19,9 @@ backend/snapshots/
 # Database (will be recreated on server)
 backend/echallan.db
 
-# YOLO model (auto-downloaded on first run)
-backend/yolov8n.pt
-backend/*.pt
+# YOLO model weights - commit the small nano model so Render doesn't need to download it
+# backend/yolov8n.pt   ← intentionally NOT ignored
+backend/*.pt.bak
 
 # OS files
 .DS_Store
