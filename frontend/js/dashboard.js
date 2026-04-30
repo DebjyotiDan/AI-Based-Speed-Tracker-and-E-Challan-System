@@ -1,4 +1,4 @@
-const API = 'http://localhost:8000';
+const API = 'https://ai-based-speed-tracker-and-e-challan.onrender.com/';
 
 /* ── Clock ─────────────────────────────────────────────── */
 function startClock() {
@@ -10,14 +10,14 @@ function startClock() {
 
 /* ── API status check ──────────────────────────────────── */
 async function checkApi() {
-  const dot  = document.getElementById('api-status-dot');
+  const dot = document.getElementById('api-status-dot');
   const text = document.getElementById('api-status-text');
   try {
     await fetch(`${API}/api/analytics`, { signal: AbortSignal.timeout(3000) });
-    if (dot)  dot.style.background = 'var(--clr-success)';
+    if (dot) dot.style.background = 'var(--clr-success)';
     if (text) text.textContent = 'API Online';
   } catch {
-    if (dot)  dot.style.background = 'var(--clr-danger)';
+    if (dot) dot.style.background = 'var(--clr-danger)';
     if (text) text.textContent = 'API Offline';
   }
 }
@@ -27,10 +27,10 @@ async function loadStats() {
   try {
     const r = await fetch(`${API}/api/analytics`);
     const d = await r.json();
-    document.getElementById('stat-vehicles').textContent   = '—';            // not separately tracked
-    document.getElementById('stat-challans').textContent   = d.total_challans;
-    document.getElementById('stat-avg-speed').textContent  = d.avg_speed ? `${d.avg_speed.toFixed(1)} km/h` : '— km/h';
-    document.getElementById('stat-fine').textContent       = `₹${d.total_fine_collected.toLocaleString('en-IN')}`;
+    document.getElementById('stat-vehicles').textContent = '—';            // not separately tracked
+    document.getElementById('stat-challans').textContent = d.total_challans;
+    document.getElementById('stat-avg-speed').textContent = d.avg_speed ? `${d.avg_speed.toFixed(1)} km/h` : '— km/h';
+    document.getElementById('stat-fine').textContent = `₹${d.total_fine_collected.toLocaleString('en-IN')}`;
     renderRecentTable(d.recent_challans);
   } catch (e) {
     console.warn('Stats load failed', e);
@@ -94,7 +94,7 @@ function fmtDate(iso) {
   try { return new Date(iso + 'Z').toLocaleString(); } catch { return iso; }
 }
 function statusBadge(s) {
-  return { queued:'issued', processing:'issued', completed:'paid', failed:'danger' }[s] ?? 'pending';
+  return { queued: 'issued', processing: 'issued', completed: 'paid', failed: 'danger' }[s] ?? 'pending';
 }
 
 /* ── Init ───────────────────────────────────────────────── */

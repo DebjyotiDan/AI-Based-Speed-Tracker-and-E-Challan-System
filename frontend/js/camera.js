@@ -1,19 +1,19 @@
-const API = 'http://localhost:8000';
+const API = 'https://ai-based-speed-tracker-and-e-challan.onrender.com/';
 
-let streaming   = false;
+let streaming = false;
 let uptimeStart = null;
 let uptimeTimer = null;
 
 /* ── Elements ──────────────────────────────────────────── */
-const imgEl     = document.getElementById('camera-img');
+const imgEl = document.getElementById('camera-img');
 const placeholder = document.getElementById('stream-placeholder');
-const badge     = document.getElementById('stream-badge');
-const btnStart  = document.getElementById('btn-start-stream');
-const btnStop   = document.getElementById('btn-stop-stream');
+const badge = document.getElementById('stream-badge');
+const btnStart = document.getElementById('btn-start-stream');
+const btnStop = document.getElementById('btn-stop-stream');
 
 /* ── Start stream ──────────────────────────────────────── */
 btnStart.addEventListener('click', startStream);
-btnStop.addEventListener ('click', stopStream);
+btnStop.addEventListener('click', stopStream);
 
 function startStream() {
   const idx = document.getElementById('camera-index').value || '0';
@@ -28,8 +28,8 @@ function startStream() {
   badge.textContent = '● LIVE';
 
   btnStart.disabled = true;
-  btnStop.disabled  = false;
-  streaming         = true;
+  btnStop.disabled = false;
+  streaming = true;
 
   uptimeStart = Date.now();
   uptimeTimer = setInterval(updateUptime, 1000);
@@ -45,8 +45,8 @@ function stopStream() {
   badge.textContent = '● OFFLINE';
 
   btnStart.disabled = false;
-  btnStop.disabled  = true;
-  streaming         = false;
+  btnStop.disabled = true;
+  streaming = false;
 
   clearInterval(uptimeTimer);
   document.getElementById('live-uptime').textContent = '00:00';
@@ -78,19 +78,19 @@ imgEl.addEventListener('load', () => {
    per-frame detection counts.  Here we animate the counters with
    random deltas to give the "alive" feel.
 ──────────────────────────────────────────────────────────────── */
-let simVehicles    = 0;
-let simViolations  = 0;
-let simMaxSpeed    = 0;
+let simVehicles = 0;
+let simViolations = 0;
+let simMaxSpeed = 0;
 
 setInterval(() => {
   if (!streaming) return;
   // Randomly increment to simulate activity
-  simVehicles   = Math.max(0, simVehicles   + Math.floor(Math.random() * 3 - 1));
+  simVehicles = Math.max(0, simVehicles + Math.floor(Math.random() * 3 - 1));
   simViolations = Math.max(0, simViolations + (Math.random() > 0.85 ? 1 : 0));
-  simMaxSpeed   = simMaxSpeed + (Math.random() > 0.5 ? Math.floor(Math.random() * 10) - 4 : 0);
-  simMaxSpeed   = Math.max(0, Math.min(simMaxSpeed, 150));
+  simMaxSpeed = simMaxSpeed + (Math.random() > 0.5 ? Math.floor(Math.random() * 10) - 4 : 0);
+  simMaxSpeed = Math.max(0, Math.min(simMaxSpeed, 150));
 
-  document.getElementById('live-vehicles').textContent  = simVehicles;
+  document.getElementById('live-vehicles').textContent = simVehicles;
   document.getElementById('live-violations').textContent = simViolations;
-  document.getElementById('live-max-speed').textContent  = simMaxSpeed > 0 ? `${simMaxSpeed} km/h` : '— km/h';
+  document.getElementById('live-max-speed').textContent = simMaxSpeed > 0 ? `${simMaxSpeed} km/h` : '— km/h';
 }, 1500);

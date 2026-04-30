@@ -1,7 +1,7 @@
-const API = 'http://localhost:8000';
+const API = 'https://ai-based-speed-tracker-and-e-challan.onrender.com/';
 
 let currentJobId = null;
-let pollTimer    = null;
+let pollTimer = null;
 let violationCount = 0;
 
 /* ── Clock ─────────────────────────────────────────────── */
@@ -13,14 +13,14 @@ let violationCount = 0;
 })();
 
 /* ── Upload zone ───────────────────────────────────────── */
-const zone      = document.getElementById('upload-zone');
+const zone = document.getElementById('upload-zone');
 const fileInput = document.getElementById('file-input');
 const btnUpload = document.getElementById('btn-upload');
 
 zone.addEventListener('click', () => fileInput.click());
 
 zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
-zone.addEventListener('dragleave',  () => zone.classList.remove('drag-over'));
+zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
 zone.addEventListener('drop', e => {
   e.preventDefault();
   zone.classList.remove('drag-over');
@@ -105,7 +105,7 @@ function updateProgress(job) {
   document.getElementById('proc-challans').textContent = job.challans_issued;
 
   const badge = document.getElementById('job-status-badge');
-  const map   = { queued:'badge-issued', processing:'badge-issued', completed:'badge-paid', failed:'badge-danger' };
+  const map = { queued: 'badge-issued', processing: 'badge-issued', completed: 'badge-paid', failed: 'badge-danger' };
   badge.className = `badge ${map[job.status] ?? 'badge-pending'}`;
   badge.textContent = cap(job.status);
 
@@ -163,8 +163,8 @@ function clearFeed() {
 /* ── Helpers ───────────────────────────────────────────── */
 function formatBytes(b) {
   if (b < 1024) return `${b} B`;
-  if (b < 1048576) return `${(b/1024).toFixed(1)} KB`;
-  return `${(b/1048576).toFixed(1)} MB`;
+  if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+  return `${(b / 1048576).toFixed(1)} MB`;
 }
 function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : ''; }
 function fmtDate(iso) {

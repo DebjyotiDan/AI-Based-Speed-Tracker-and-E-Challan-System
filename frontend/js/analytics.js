@@ -1,4 +1,4 @@
-const API = 'http://localhost:8000';
+const API = 'https://ai-based-speed-tracker-and-e-challan.onrender.com/';
 
 let speedChart = null, vehicleChart = null, hourlyChart = null;
 
@@ -25,14 +25,14 @@ async function loadAnalytics() {
 /* ── KPI cards ──────────────────────────────────────────── */
 function renderKPIs(d) {
   document.getElementById('a-total-challans').textContent = d.total_challans;
-  document.getElementById('a-total-fine').textContent     = `₹${Number(d.total_fine_collected).toLocaleString('en-IN')}`;
-  document.getElementById('a-avg-speed').textContent      = `${d.avg_speed.toFixed(1)} km/h`;
-  document.getElementById('a-max-speed').textContent      = `${d.max_speed.toFixed(1)} km/h`;
+  document.getElementById('a-total-fine').textContent = `₹${Number(d.total_fine_collected).toLocaleString('en-IN')}`;
+  document.getElementById('a-avg-speed').textContent = `${d.avg_speed.toFixed(1)} km/h`;
+  document.getElementById('a-max-speed').textContent = `${d.max_speed.toFixed(1)} km/h`;
 }
 
 /* ── Speed distribution bar chart ───────────────────────── */
 function renderSpeedChart(dist) {
-  const ctx    = document.getElementById('chart-speed').getContext('2d');
+  const ctx = document.getElementById('chart-speed').getContext('2d');
   const labels = Object.keys(dist);
   const values = Object.values(dist);
 
@@ -67,7 +67,7 @@ function renderSpeedChart(dist) {
 
 /* ── Vehicle type doughnut ──────────────────────────────── */
 function renderVehicleChart(breakdown) {
-  const ctx    = document.getElementById('chart-vehicle').getContext('2d');
+  const ctx = document.getElementById('chart-vehicle').getContext('2d');
   const labels = Object.keys(breakdown);
   const values = Object.values(breakdown);
 
@@ -78,7 +78,7 @@ function renderVehicleChart(breakdown) {
       labels,
       datasets: [{
         data: values,
-        backgroundColor: ['#3b82f6','#f59e0b','#22c55e','#6366f1','#ef4444'],
+        backgroundColor: ['#3b82f6', '#f59e0b', '#22c55e', '#6366f1', '#ef4444'],
         borderWidth: 0,
         hoverOffset: 8,
       }]
@@ -98,7 +98,7 @@ function renderVehicleChart(breakdown) {
 
 /* ── Hourly violations line chart ───────────────────────── */
 function renderHourlyChart(hourly) {
-  const ctx    = document.getElementById('chart-hourly').getContext('2d');
+  const ctx = document.getElementById('chart-hourly').getContext('2d');
   const labels = Array.from({ length: 24 }, (_, i) => `${i}:00`);
   const values = labels.map((_, i) => hourly[String(i)] || 0);
 
