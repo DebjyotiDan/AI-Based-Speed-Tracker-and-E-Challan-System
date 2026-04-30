@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Video — AI E-Challan System</title>
+  <meta name="description" content="Upload a traffic video file for AI-powered vehicle detection and automatic E-Challan generation."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="app-wrapper">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🚦</div>
+      <h1>E-Challan AI</h1>
+      <p>Smart Traffic Enforcement</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html"    class="nav-link"        ><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="upload.html"   class="nav-link active"  ><span class="nav-icon">📤</span> Upload Video</a>
+      <a href="camera.html"   class="nav-link"        ><span class="nav-icon">📷</span> Live Camera</a>
+      <a href="challans.html" class="nav-link"        ><span class="nav-icon">📋</span> Challans</a>
+      <a href="analytics.html"class="nav-link"        ><span class="nav-icon">📈</span> Analytics</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span> System Online
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <span class="topbar-title">Upload Video for Detection</span>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--clr-muted)" id="clock"></span>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <div class="grid-2">
+
+        <!-- Upload card -->
+        <div>
+          <div class="card mb-lg">
+            <div class="card-header">
+              <div class="card-title">Select Video File</div>
+            </div>
+
+            <div class="upload-zone" id="upload-zone">
+              <div class="upload-icon">🎬</div>
+              <h3>Drop video here or click to browse</h3>
+              <p>Supports MP4, AVI, MOV, MKV, WebM — max 2 GB</p>
+              <input type="file" id="file-input" accept=".mp4,.avi,.mov,.mkv,.webm" style="display:none"/>
+            </div>
+
+            <div id="file-info" class="hidden mt-md alert alert-info">
+              <span>📄</span>
+              <div>
+                <strong id="file-name"></strong>
+                <div id="file-size" style="font-size:11px;margin-top:2px;opacity:.7"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary w-full mt-md" id="btn-upload" disabled>
+              ▶ Start Analysis
+            </button>
+          </div>
+
+          <!-- Settings -->
+          <div class="card">
+            <div class="card-title mb-lg">Detection Settings</div>
+            <div class="form-group">
+              <label class="form-label">Speed Limit (km/h)</label>
+              <input class="form-control" type="number" id="setting-speed-limit" value="60" min="20" max="200"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Camera Location Label</label>
+              <input class="form-control" type="text" id="setting-location" value="Main Road, Speed Camera 1"/>
+            </div>
+            <div class="alert alert-info">
+              ℹ️ Speed is measured using virtual line crossing calibrated to 10m real-world distance. Adjust in <code>config.py</code> for your setup.
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress / results -->
+        <div>
+          <div class="card mb-lg" id="progress-card" style="display:none">
+            <div class="card-header">
+              <div class="card-title">Processing…</div>
+              <div class="spinner" id="proc-spinner"></div>
+            </div>
+
+            <div id="job-status-badge" class="badge badge-issued mb-lg">Queued</div>
+
+            <div style="margin-bottom:var(--sp-sm);display:flex;justify-content:space-between;font-size:12px;color:var(--clr-muted)">
+              <span>Progress</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+            </div>
+
+            <div class="grid-2 mt-md" style="gap:var(--sp-sm)">
+              <div class="stat-card" style="padding:var(--sp-md)">
+                <div class="stat-value" id="proc-vehicles" style="font-size:22px">0</div>
+                <div class="stat-label">Vehicles Detected</div>
+              </div>
+              <div class="stat-card danger" style="padding:var(--sp-md)">
+                <div class="stat-value" id="proc-challans" style="font-size:22px">0</div>
+                <div class="stat-label">Challans Issued</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live challan feed -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Live Violation Feed</div>
+              <span class="badge badge-danger" id="live-count">0 violations</span>
+            </div>
+            <div id="live-feed" style="max-height:400px;overflow-y:auto;">
+              <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <p>Violations will appear here during processing</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/upload.js"></script>
+</body>
+</html>

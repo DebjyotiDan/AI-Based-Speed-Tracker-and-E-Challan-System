@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — AI E-Challan System</title>
+  <meta name="description" content="AI-powered smart traffic enforcement and automatic E-Challan generation system using YOLOv8."/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="app-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🚦</div>
+      <h1>E-Challan AI</h1>
+      <p>Smart Traffic Enforcement</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html"    class="nav-link active" id="nav-dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="upload.html"   class="nav-link"        id="nav-upload">  <span class="nav-icon">📤</span> Upload Video</a>
+      <a href="camera.html"   class="nav-link"        id="nav-camera">  <span class="nav-icon">📷</span> Live Camera</a>
+      <a href="challans.html" class="nav-link"        id="nav-challans"><span class="nav-icon">📋</span> Challans</a>
+      <a href="analytics.html"class="nav-link"        id="nav-analytics"><span class="nav-icon">📈</span> Analytics</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="api-status-dot"></span>
+      <span id="api-status-text">Connecting…</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--clr-muted)" id="clock"></span>
+        <button class="btn btn-primary btn-sm" onclick="location.href='upload.html'">+ Process Video</button>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- Stat cards -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon accent">🚗</div>
+          <div class="stat-value" id="stat-vehicles">—</div>
+          <div class="stat-label">Vehicles Detected</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-icon danger">⚠️</div>
+          <div class="stat-value" id="stat-challans">—</div>
+          <div class="stat-label">Challans Issued</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-icon warn">💨</div>
+          <div class="stat-value" id="stat-avg-speed">—</div>
+          <div class="stat-label">Avg Violation Speed</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-icon success">💰</div>
+          <div class="stat-value" id="stat-fine">—</div>
+          <div class="stat-label">Total Fine Collected</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Recent Challans -->
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Challans</div>
+              <div class="card-subtitle">Latest 10 violations detected</div>
+            </div>
+            <a href="challans.html" class="btn btn-outline btn-sm">View All →</a>
+          </div>
+          <div class="table-wrap">
+            <table id="recent-table">
+              <thead>
+                <tr>
+                  <th>Challan ID</th>
+                  <th>Vehicle</th>
+                  <th>Speed</th>
+                  <th>Fine (₹)</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody">
+                <tr><td colspan="6" class="empty-state"><div class="empty-icon">📋</div><p>Loading data…</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing Jobs -->
+      <div class="card mt-lg">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Processing Jobs</div>
+            <div class="card-subtitle">Video analysis queue</div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-refresh-jobs">↻ Refresh</button>
+        </div>
+        <div id="jobs-list">
+          <div class="empty-state"><div class="empty-icon">🎬</div><p>No jobs yet. <a href="upload.html" style="color:var(--clr-accent)">Upload a video</a> to get started.</p></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

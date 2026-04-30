@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics — AI E-Challan System</title>
+  <meta name="description" content="Traffic violation analytics, speed distribution charts, and enforcement statistics."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="hero-bg"></div>
+<div class="app-wrapper">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🚦</div>
+      <h1>E-Challan AI</h1>
+      <p>Smart Traffic Enforcement</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html"    class="nav-link"       ><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="upload.html"   class="nav-link"       ><span class="nav-icon">📤</span> Upload Video</a>
+      <a href="camera.html"   class="nav-link"       ><span class="nav-icon">📷</span> Live Camera</a>
+      <a href="challans.html" class="nav-link"       ><span class="nav-icon">📋</span> Challans</a>
+      <a href="analytics.html"class="nav-link active"><span class="nav-icon">📈</span> Analytics</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="status-dot"></span> System Online
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <span class="topbar-title">Analytics &amp; Reports</span>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" id="btn-refresh-analytics">↻ Refresh</button>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- KPI Row -->
+      <div class="stats-grid mb-lg" id="analytics-stats">
+        <div class="stat-card">
+          <div class="stat-icon danger">⚠️</div>
+          <div class="stat-value" id="a-total-challans">—</div>
+          <div class="stat-label">Total Challans</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-icon success">💰</div>
+          <div class="stat-value" id="a-total-fine">—</div>
+          <div class="stat-label">Total Fine (₹)</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-icon warn">💨</div>
+          <div class="stat-value" id="a-avg-speed">—</div>
+          <div class="stat-label">Avg Violation Speed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon accent">🚀</div>
+          <div class="stat-value" id="a-max-speed">—</div>
+          <div class="stat-label">Max Recorded Speed</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid-2 mb-lg">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Speed Distribution</div>
+          </div>
+          <canvas id="chart-speed" height="220"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Vehicle Type Breakdown</div>
+          </div>
+          <canvas id="chart-vehicle" height="220"></canvas>
+        </div>
+      </div>
+
+      <!-- Hourly chart -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <div class="card-title">Violations by Hour of Day</div>
+          <div class="card-subtitle">24-hour distribution</div>
+        </div>
+        <canvas id="chart-hourly" height="120"></canvas>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/analytics.js"></script>
+</body>
+</html>

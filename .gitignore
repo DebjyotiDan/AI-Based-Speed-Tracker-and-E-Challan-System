@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.pyc
+
+# Virtual environments
+venv/
+env/
+.env
+ENV/
+
+# Uploaded files (do NOT commit user videos)
+backend/uploads/
+backend/snapshots/
+
+# Database (will be recreated on server)
+backend/echallan.db
+
+# YOLO model (auto-downloaded on first run)
+backend/yolov8n.pt
+backend/*.pt
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.temp
